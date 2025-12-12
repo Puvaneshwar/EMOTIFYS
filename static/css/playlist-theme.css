@@ -1,0 +1,59 @@
+/* static/css/playlist-theme.css */
+.playlist-container {
+    @apply bg-gray-900 text-white min-h-screen pb-24;
+}
+
+.playlist-header {
+    @apply p-8 flex items-end gap-6 bg-gradient-to-b from-gray-800 to-gray-900;
+    padding-top: 5rem;
+    margin-bottom: 2rem;
+}
+
+.playlist-type {
+    @apply text-sm uppercase tracking-wider mb-2;
+}
+
+.playlist-title {
+    @apply text-5xl font-bold mb-4;
+}
+
+.playlist-description {
+    @apply text-gray-400 text-sm;
+}
+
+.play-button {
+    @apply bg-green-500 text-black rounded-full w-12 h-12 flex items-center justify-center hover:bg-green-400 hover:scale-105 transition-transform duration-200;
+}
+
+.track-list {
+    @apply w-full text-left table-auto;
+}
+
+.track-row {
+    @apply border-b border-gray-800 hover:bg-gray-800 transition-colors;
+}
+
+.track-row td {
+    @apply py-3;
+}
+
+.now-playing-bar {
+    @apply fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 h-20 flex items-center px-4 z-10;
+}
+
+/* Mood-specific gradients */
+.playlist-happy .playlist-header {
+    background: linear-gradient(to bottom, #1e3a8a 0%, #1e40af 100%);
+}
+
+.playlist-sad .playlist-header {
+    background: linear-gradient(to bottom, #1e40af 0%, #1e3a8a 100%);
+}
+
+.playlist-angry .playlist-header {
+    background: linear-gradient(to bottom, #7f1d1d 0%, #991b1b 100%);
+}
+
+.playlist-neutral .playlist-header {
+    background: linear-gradient(to bottom, #064e3b 0%, #065f46 100%);
+}

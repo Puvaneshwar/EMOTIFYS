@@ -1,0 +1,28 @@
+name = "spotify-emotion-app"
+main = "app.py"
+compatibility_date = "2023-05-18"
+
+[build]
+  command = "pip install -r requirements.txt"
+  publish = "app.py"
+
+[site]
+  bucket = "static"
+  entry-point = "workers-site"
+
+[env.production]
+  workers_dev = true
+  route = ""
+  zone_id = ""
+
+[build.upload]
+  format = "service-worker"
+
+[dev]
+  port = 5000
+  local_protocol = "http"
+  ip = "0.0.0.0"
+
+[vars]
+  FLASK_ENV = "production"
+  FLASK_APP = "app.py"

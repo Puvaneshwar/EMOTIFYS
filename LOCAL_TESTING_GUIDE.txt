@@ -1,0 +1,153 @@
+#!/usr/bin/env python
+"""
+Instructions for testing the Spotify OAuth PKCE flow locally
+"""
+
+print("""
+╔════════════════════════════════════════════════════════════════════╗
+║         SPOTIFY OAUTH PKCE FLOW - LOCAL TESTING GUIDE             ║
+╚════════════════════════════════════════════════════════════════════╝
+
+✓ YOUR FLASK APP IS READY!
+
+The /callback route is already fully implemented with:
+  ✓ PKCE code_verifier generation
+  ✓ Authorization code exchange
+  ✓ Token storage (access_token + refresh_token)
+  ✓ User profile fetching from Spotify
+  ✓ Database persistence
+  ✓ Session management
+  ✓ Token auto-refresh for expired tokens
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: Ensure your .env is correctly configured
+─────────────────────────────────────────────────
+
+Current .env settings:
+  ✓ SPOTIFY_CLIENT_ID: 3dc12a8b6bdb44b9bf576224b8c42e1d
+  ✓ SPOTIFY_REDIRECT_URI: http://127.0.0.1:5000/callback
+  ✓ FLASK_SECRET_KEY: (configured)
+  ✓ DATABASE_URL: sqlite:///spotify_emotion.db
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 2: Start the Flask development server
+─────────────────────────────────────────────
+
+  $ python app.py
+
+  Expected output:
+  * Running on http://127.0.0.1:5000
+  * Debug mode is on
+  * Restarting with stat
+  * Debugger PIN: ...
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 3: Open your browser and test the flow
+──────────────────────────────────────────────
+
+  1. Visit: http://127.0.0.1:5000/login
+     └─ You'll be redirected to Spotify's authorization page
+
+  2. Click "Agree" to authorize the app
+     └─ Spotify will redirect to: http://127.0.0.1:5000/callback?code=...
+
+  3. The /callback route will:
+     ✓ Extract authorization code from URL
+     ✓ Retrieve code_verifier from session
+     ✓ Exchange code+verifier for access_token
+     ✓ Fetch your Spotify user profile
+     ✓ Save tokens to database
+     ✓ Store user_id in session
+     ✓ Redirect to /dashboard
+
+  4. You should see your dashboard with:
+     ✓ Your Spotify display name
+     ✓ Emotion selection interface
+     ✓ Connected Spotify player
+
+═══════════════════════════════════════════════════════════════════
+
+WHAT HAPPENS BEHIND THE SCENES:
+───────────────────────────────
+
+/login Route:
+  ├─ Generates 64-char PKCE code_verifier
+  ├─ Stores in session['code_verifier']
+  ├─ Creates S256 code_challenge from verifier
+  ├─ Redirects to Spotify authorize endpoint
+  └─ Includes scopes: user-read-email, user-read-private, etc.
+
+Spotify Authorizes:
+  ├─ User logs into Spotify (if needed)
+  ├─ User grants permissions
+  └─ Spotify redirects to /callback with authorization code
+
+/callback Route:
+  ├─ Receives authorization code from URL parameter
+  ├─ Retrieves code_verifier from session
+  ├─ Sends to Spotify: code + code_verifier + client_id
+  ├─ Spotify responds with: access_token + refresh_token
+  ├─ Fetches user profile from Spotify API
+  ├─ Saves to database:
+  │  ├─ access_token (for API calls)
+  │  ├─ refresh_token (for token renewal)
+  │  └─ token_expires_at (timestamp)
+  ├─ Stores user_id in Flask session
+  └─ Redirects to /dashboard
+
+Token Refresh (automatic):
+  ├─ When API call needs fresh token
+  ├─ _ensure_token() checks if token expired (60s buffer)
+  ├─ If expired: sends refresh_token to Spotify
+  ├─ Updates access_token + expiration in database
+  └─ Returns valid token for API call
+
+═══════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING:
+────────────────
+
+❌ "Not Found" at /callback:
+   → The /callback route is properly registered
+   → Check browser console for actual URL
+   → Make sure SPOTIFY_REDIRECT_URI in .env matches your browser URL
+
+❌ "Missing verifier" error:
+   → Session code_verifier not found
+   → Make sure you visited /login first
+   → Check Flask-Session configuration
+
+❌ "Token exchange failed":
+   → Spotify rejected the authorization code
+   → Authorization code may have expired (10 min timeout)
+   → Make sure SPOTIFY_CLIENT_ID matches your app in Spotify Dashboard
+
+❌ "Failed to fetch profile":
+   → Access token not working
+   → Try authorizing again
+
+═══════════════════════════════════════════════════════════════════
+
+DATABASE:
+──────────
+
+SQLite database: sqlite:///spotify_emotion.db
+
+User table stores:
+  ├─ spotify_id (Spotify user ID)
+  ├─ display_name (Your Spotify name)
+  ├─ access_token (for Spotify API calls)
+  ├─ refresh_token (for renewing tokens)
+  ├─ token_expires_at (when token expires)
+  └─ created_at (when user first logged in)
+
+═══════════════════════════════════════════════════════════════════
+
+READY TO GO! 🎵
+
+Run: python app.py
+Then: http://127.0.0.1:5000/login
+""")

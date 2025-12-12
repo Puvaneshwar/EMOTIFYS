@@ -1,0 +1,22 @@
+{
+  "tunnel": "spotify-dev-tunnel",
+  "credentials-file": ".wrangler/cf-tunnel.json",
+  "ingress": [
+    {
+      "hostname": "spotify-dev.tunnels.cloudflare.com",
+      "service": "http://localhost:5000",
+      "originRequest": {
+        "connectTimeout": 60,
+        "tlsTimeout": 60,
+        "tcpKeepAlive": 60,
+        "noHappyEyeballs": false,
+        "keepAliveTimeout": 30,
+        "keepAliveConnections": 100,
+        "httpHostHeader": "localhost:5000"
+      }
+    },
+    {
+      "service": "http_status:404"
+    }
+  ]
+}

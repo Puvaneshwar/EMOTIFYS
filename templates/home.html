@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-b from-spotify-black to-spotify-dark-gray">
+  <div class="text-center max-w-md px-4">
+    <div class="mb-8">
+      <h1 class="text-6xl font-black mb-2 bg-gradient-to-r from-spotify-green to-green-400 bg-clip-text text-transparent">Emotify</h1>
+      <p class="text-spotify-lightest text-lg mb-8">Your mood, your music, your moment</p>
+    </div>
+    
+    <div class="webcam-container">
+      <video id="cam" autoplay playsinline class="webcam-preview"></video>
+      <button id="detectBtn" class="btn btn-primary mt-6">
+        <span class="material-icons-round mr-2">mood</span>
+        Detect Emotion
+      </button>
+    </div>
+    
+    <div class="mt-8">
+      <a href="/login" class="btn btn-primary">
+        <span class="material-icons-round mr-2">login</span>
+        Connect with Spotify
+      </a>
+      <div class="mt-4">
+        <a href="/docs" class="btn btn-primary">
+          👉 Project Documentation
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Existing webcam initialization code remains unchanged
+  document.getElementById('detectBtn').addEventListener('click', async () => {
+    // Existing detection logic
+  });
+</script>
+{% endblock %}

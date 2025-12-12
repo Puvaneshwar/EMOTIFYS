@@ -1,0 +1,10 @@
+Flask
+requests
+spotipy
+beautifulsoup4
+flask_sqlalchemy
+lyricsgenius
+python-dotenv
+gunicorn
+face-recognition-models
+bs4

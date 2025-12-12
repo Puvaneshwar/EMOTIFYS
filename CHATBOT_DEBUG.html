@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chatbot Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: #fff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #181818;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .test-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: #282828;
+            border-radius: 5px;
+            border-left: 4px solid #1DB954;
+        }
+        .pass { border-left-color: #1ed760; color: #1ed760; }
+        .fail { border-left-color: #ff7675; color: #ff7675; }
+        code {
+            background: #121212;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        h1 {
+            color: #1DB954;
+            border-bottom: 2px solid #1DB954;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #1ed760;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Chatbot Debug Test</h1>
+        
+        <h2>Step 1: Check Browser Console</h2>
+        <div class="test-item">
+            <strong>Open your browser's Developer Tools (F12)</strong><br>
+            Go to the <code>Console</code> tab and look for these messages:
+            <ul>
+                <li>🤖 Initializing chatbot...</li>
+                <li>chatbotBubble: [HTMLButtonElement]</li>
+                <li>chatPanel: [HTMLDivElement]</li>
+                <li>✅ Chatbot initialized</li>
+            </ul>
+            If you see these, the JavaScript loaded correctly! ✅
+        </div>
+
+        <h2>Step 2: Check the Chat Bubble</h2>
+        <div class="test-item">
+            <strong>Go back to the Emotify dashboard</strong><br>
+            Look for a <span style="color: #1DB954;">green button in the bottom-right corner</span>
+            <br><br>
+            <strong>It should show:</strong> 💬 (chat bubble icon)
+            <br><strong>Color:</strong> Spotify Green (#1DB954)
+        </div>
+
+        <h2>Step 3: Click the Bubble</h2>
+        <div class="test-item">
+            <strong>Click the green chat bubble</strong><br>
+            <ul>
+                <li>The bubble should scale down slightly</li>
+                <li>A chat panel should appear to the left (above the bubble)</li>
+                <li>The panel should fade in smoothly</li>
+                <li>Check console for: "🔓 Opening chat panel..."</li>
+            </ul>
+        </div>
+
+        <h2>Step 4: Test Chat</h2>
+        <div class="test-item">
+            <strong>In the chat panel:</strong><br>
+            <ul>
+                <li>Type a message (e.g., "Hi!")</li>
+                <li>Click the send button or press Enter</li>
+                <li>You should see:
+                    <ul>
+                        <li>Your message appear in green on the right</li>
+                        <li>A typing indicator (3 animated dots)</li>
+                        <li>Bot response appear in gray on the left</li>
+                    </ul>
+                </li>
+                <li>Check console for: "✓ Test 3: Valid chat message"</li>
+            </ul>
+        </div>
+
+        <h2>Troubleshooting</h2>
+        <div class="test-item fail">
+            <strong>❌ Chat bubble doesn't appear?</strong><br>
+            <ol>
+                <li>Hard refresh: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)</li>
+                <li>Check browser console for JavaScript errors</li>
+                <li>Verify Flask app is running: http://127.0.0.1:5000</li>
+                <li>Check that <code>chatbot.js</code> is loaded (Network tab)</li>
+            </ol>
+        </div>
+
+        <div class="test-item fail">
+            <strong>❌ Bubble appears but doesn't open?</strong><br>
+            <ol>
+                <li>Check console for error messages</li>
+                <li>Verify CSS file loaded: <code>app.css</code></li>
+                <li>Check that <code>.chatbot-panel.open</code> class exists in CSS</li>
+                <li>Try clicking bubble multiple times</li>
+            </ol>
+        </div>
+
+        <div class="test-item fail">
+            <strong>❌ Panel opens but messages don't send?</strong><br>
+            <ol>
+                <li>Check browser console for network errors</li>
+                <li>Make sure you're logged in (detected emotion available)</li>
+                <li>Verify Flask app is running</li>
+                <li>Check that <code>/chat</code> endpoint is registered</li>
+            </ol>
+        </div>
+
+        <h2>Manual Tests</h2>
+        <div class="test-item">
+            <strong>Run these commands in the terminal:</strong><br>
+            <code>python test_chatbot.py</code> - Test backend<br>
+            <code>python verify_chatbot.py</code> - Verify features
+        </div>
+
+        <h2>Quick Checklist</h2>
+        <div class="test-item">
+            ☐ Flask app running (python app.py)<br>
+            ☐ Browser on http://127.0.0.1:5000/dashboard<br>
+            ☐ Developer console open (F12)<br>
+            ☐ Green chat bubble visible in bottom-right<br>
+            ☐ Bubble clickable and opens panel<br>
+            ☐ Text input field focused when panel opens<br>
+            ☐ Send button works<br>
+            ☐ Messages display in chat<br>
+            ☐ Bot responds with personalized message<br>
+        </div>
+
+        <hr style="border: 1px solid #404040; margin: 30px 0;">
+        
+        <p style="text-align: center; color: #b3b3b3;">
+            💡 <strong>Pro Tip:</strong> Press F12 and go to the Console tab while testing.<br>
+            Look for debug messages like "🤖 Initializing..." to track what's happening.
+        </p>
+    </div>
+</body>
+</html>

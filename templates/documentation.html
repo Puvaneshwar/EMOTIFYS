@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex-1 overflow-y-auto bg-gradient-to-b from-spotify-black to-spotify-dark-gray">
+  <div class="max-w-4xl mx-auto px-6 py-10">
+    <!-- Project Title -->
+    <header class="mb-10">
+      <p class="text-sm uppercase tracking-[0.25em] text-spotify-lightest mb-2">Project Documentation</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Emotify &mdash; Emotion Based Music Player</h1>
+      <p class="text-spotify-lightest max-w-2xl text-sm md:text-base">
+        Emotify uses your webcam and on-device machine learning (face-api.js) to detect your current
+        emotional state in real time and automatically launch a Spotify playlist that matches your mood.
+      </p>
+    </header>
+
+    <!-- Technology Overview -->
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold mb-4">Machine Learning / AI Used</h2>
+      <div class="bg-spotify-dark-gray/70 border border-spotify-light-gray/50 rounded-xl p-5 text-sm space-y-2">
+        <ul class="list-disc list-inside space-y-1 text-spotify-lightest">
+          <li><span class="text-white font-medium">face-api.js</span> for running deep learning models directly in the browser.</li>
+          <li><span class="text-white font-medium">TinyFaceDetector</span> for efficient, real-time face detection from the webcam stream.</li>
+          <li><span class="text-white font-medium">FaceExpressionNet</span> for classifying facial expressions into emotions such as happy, sad, angry, and neutral.</li>
+          <li>Continuous webcam frame processing to keep the detected mood in sync with the user&apos;s expression.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tech Stack Table -->
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold mb-4">Tech Stack</h2>
+      <div class="overflow-x-auto rounded-xl border border-spotify-light-gray/50 bg-spotify-dark-gray/60 text-sm">
+        <table class="min-w-full divide-y divide-spotify-light-gray/40">
+          <thead class="bg-spotify-dark-gray/80">
+            <tr class="text-left text-spotify-lightest">
+              <th class="px-4 py-3 w-32">Layer</th>
+              <th class="px-4 py-3">Technology</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-spotify-light-gray/30">
+            <tr>
+              <td class="px-4 py-2 text-spotify-lightest">Frontend</td>
+              <td class="px-4 py-2">HTML, Tailwind CSS, JavaScript</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 text-spotify-lightest">Machine Learning</td>
+              <td class="px-4 py-2">face-api.js</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 text-spotify-lightest">Backend</td>
+              <td class="px-4 py-2">Flask (Python)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 text-spotify-lightest">Authentication</td>
+              <td class="px-4 py-2">Spotify OAuth</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 text-spotify-lightest">Database</td>
+              <td class="px-4 py-2">SQLite</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 text-spotify-lightest">Audio Engine</td>
+              <td class="px-4 py-2">Spotify Web Playback SDK</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 text-spotify-lightest">External APIs</td>
+              <td class="px-4 py-2">Spotify Web API, Genius Lyrics API</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold mb-4">Features</h2>
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <ul class="list-disc list-inside space-y-1 text-spotify-lightest">
+          <li>Real-time Emotion Detection using webcam and face-api.js.</li>
+          <li>Automatic mood-based playlist launch mapped to detected emotions.</li>
+          <li>Persistent Spotify playback that continues across dashboard and playlist pages.</li>
+          <li>Lyrics panel that fetches and displays lyrics for the currently playing track.</li>
+          <li>Mood-specific playlists (happy, sad, angry, neutral, etc.) seeded and mapped to emotions.</li>
+          <li>Manual mood selection via sidebar "Mood Playlists" list and mood cards on the dashboard.</li>
+        </ul>
+        <ul class="list-disc list-inside space-y-1 text-spotify-lightest">
+          <li>Chatbot with playlist-control intent and mood-aware responses.</li>
+          <li>Dashboard and playlist UI inspired by Spotify&apos;s design language.</li>
+          <li>LocalStorage caching for mood, lyrics, and playback-related state where applicable.</li>
+          <li>Integrated mood detection sidebar on both dashboard and playlist pages.</li>
+          <li>Global now-playing bar that stays visible while navigating between dashboard and playlists.</li>
+          <li>Graceful handling of missing Spotify auth or lyrics with clear messages to the user.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Implementation Techniques & Architecture -->
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold mb-4">Techniques &amp; Architecture</h2>
+      <div class="bg-spotify-dark-gray/70 border border-spotify-light-gray/50 rounded-xl p-5 text-sm text-spotify-lightest">
+        <ul class="list-disc list-inside space-y-1">
+          <li>Single-page style navigation on top of Flask templates using <code>fetch</code> and the History API to keep the player and chatbot persistent.</li>
+          <li>A unified <code>EmotifyPlayer</code> controller that wraps the Spotify Web Playback SDK and backend endpoints for play, pause, next, previous, shuffle, repeat, and volume.</li>
+          <li>Camera modal with continuous detection loop that throttles face-api.js calls and gates redirects based on confidence thresholds.</li>
+          <li>State hydration from <code>localStorage</code> so the last detected mood and some UI state survive page reloads.</li>
+          <li>Flask blueprints to separate authentication, API endpoints, player control, playlists, and lyrics into clear modules.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold mb-4">Installation &amp; Setup</h2>
+      <div class="bg-spotify-dark-gray/70 border border-spotify-light-gray/50 rounded-xl p-5 text-sm text-spotify-lightest space-y-3">
+        <ol class="list-decimal list-inside space-y-2">
+          <li>
+            <span class="text-white font-medium">Clone the repository</span>
+            <pre class="mt-1 bg-black/60 rounded px-3 py-2 text-xs overflow-x-auto">git clone &lt;your-repo-url&gt;
+cd spotify</pre>
+          </li>
+          <li>
+            <span class="text-white font-medium">Create and activate a virtual environment (recommended)</span>
+            <pre class="mt-1 bg-black/60 rounded px-3 py-2 text-xs overflow-x-auto">python -m venv .venv
+# Windows
+.venv\\Scripts\\activate
+# macOS / Linux
+source .venv/bin/activate</pre>
+          </li>
+          <li>
+            <span class="text-white font-medium">Install Python dependencies</span>
+            <pre class="mt-1 bg-black/60 rounded px-3 py-2 text-xs overflow-x-auto">pip install -r requirements.txt</pre>
+          </li>
+          <li>
+            <span class="text-white font-medium">Create a <code>.env</code> file in the project root</span>
+            <p class="mt-1">Populate it with your credentials and configuration:</p>
+            <pre class="mt-1 bg-black/60 rounded px-3 py-2 text-xs overflow-x-auto">SPOTIFY_CLIENT_ID=&lt;your_spotify_client_id&gt;
+SPOTIFY_CLIENT_SECRET=&lt;your_spotify_client_secret&gt;
+REDIRECT_URI=&lt;your_registered_redirect_uri&gt;
+GENIUS_API_KEY=&lt;your_genius_api_key&gt;</pre>
+          </li>
+          <li>
+            <span class="text-white font-medium">Run database setup</span>
+            <p class="mt-1">The app uses SQLite via SQLAlchemy. On first run, the database and default mood playlists are created automatically.</p>
+            <p class="mt-1">Simply starting the Flask app will initialize the database:</p>
+            <pre class="mt-1 bg-black/60 rounded px-3 py-2 text-xs overflow-x-auto">python app.py</pre>
+          </li>
+          <li>
+            <span class="text-white font-medium">Start the Flask application</span>
+            <p class="mt-1">From the project root:</p>
+            <pre class="mt-1 bg-black/60 rounded px-3 py-2 text-xs overflow-x-auto">python app.py</pre>
+            <p class="mt-1">Then open <code>http://127.0.0.1:5000</code> in your browser.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Run Command Summary -->
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold mb-3">Run Command</h2>
+      <pre class="bg-black/70 text-sm rounded px-4 py-3 overflow-x-auto">python app.py</pre>
+    </section>
+  </div>
+</div>
+{% endblock %}

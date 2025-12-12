@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Panel Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/app.css">
+    <style>
+        body { 
+            background: #121212; 
+            color: #fff; 
+            padding: 20px;
+        }
+        .test-info {
+            background: #282828;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #1DB954;
+        }
+    </style>
+</head>
+<body>
+    <div style="max-width: 600px; margin: 0 auto;">
+        <h1 style="color: #1DB954; margin-bottom: 20px;">🤖 Chat Panel Test</h1>
+        
+        <div class="test-info">
+            <strong>Step 1:</strong> Look at bottom-right corner
+            <br>You should see a green chat bubble (💬)
+        </div>
+
+        <div class="test-info">
+            <strong>Step 2:</strong> Open browser console (F12)
+            <br>Go to Console tab and look for debug messages
+        </div>
+
+        <div class="test-info">
+            <strong>Step 3:</strong> Click the green bubble
+            <br>It should open a chat panel above it
+        </div>
+
+        <div class="test-info">
+            <strong>Step 4:</strong> Type a message and send
+            <br>Message should appear in chat
+        </div>
+
+        <hr style="border: 1px solid #404040; margin: 30px 0;">
+
+        <h2 style="color: #1ed760; margin-top: 20px;">Debug Info:</h2>
+        <pre id="debugOutput" style="background: #181818; padding: 10px; border-radius: 5px; overflow-x: auto; max-height: 200px;">
+Loading...
+        </pre>
+    </div>
+
+    <!-- Chatbot Container (from dashboard.html) -->
+    <div id="chatbotContainer" class="fixed bottom-6 right-6 z-40">
+        <!-- Floating Chat Bubble -->
+        <button id="chatbotBubble" class="chatbot-bubble w-14 h-14 bg-spotify-green hover:bg-spotify-green-hover text-black rounded-full shadow-lg flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110">
+            <span class="material-icons-round text-2xl">chat_bubble_outline</span>
+        </button>
+
+        <!-- Chat Panel -->
+        <div id="chatPanel" class="chatbot-panel absolute bottom-20 right-0 w-80 h-96 bg-spotify-light-gray/95 backdrop-blur-sm rounded-2xl shadow-2xl flex flex-col transition-all duration-300 transform origin-bottom-right opacity-0 scale-95">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-spotify-green to-spotify-green-hover text-black p-4 rounded-t-2xl flex justify-between items-center">
+                <h3 class="font-bold text-lg">Mood Buddy</h3>
+                <button id="closeChatBtn" class="text-black hover:bg-white/20 rounded-full p-1 transition-colors">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-hide">
+                <div class="flex">
+                    <div class="bg-spotify-dark-gray text-spotify-lightest px-4 py-2 rounded-lg rounded-tl-none max-w-xs text-sm">
+                        👋 Hi! I'm here to help. What's on your mind?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="border-t border-spotify-light-gray p-4 bg-spotify-light-gray/50 rounded-b-2xl flex gap-2">
+                <input id="chatInput" type="text" placeholder="Type a message..." class="flex-1 bg-spotify-dark-gray text-white border border-spotify-light-gray rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-spotify-green focus:ring-1 focus:ring-spotify-green" />
+                <button id="sendChatBtn" class="bg-spotify-green hover:bg-spotify-green-hover text-black font-medium rounded-lg px-4 py-2 transition-colors">
+                    <span class="material-icons-round">send</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const debugOutput = document.getElementById('debugOutput');
+        let logs = [];
+
+        // Override console.log to capture output
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            logs.push(args.join(' '));
+            debugOutput.textContent = logs.join('\n');
+            debugOutput.parentElement.scrollTop = debugOutput.parentElement.scrollHeight;
+        };
+
+        console.log('🧪 Test started');
+        console.log('DOM Ready:', document.readyState);
+
+        // Get DOM elements (lazy - called when needed)
+        function getDOMElements() {
+            return {
+                chatbotBubble: document.getElementById('chatbotBubble'),
+                chatPanel: document.getElementById('chatPanel'),
+                chatMessages: document.getElementById('chatMessages'),
+                chatInput: document.getElementById('chatInput'),
+                sendChatBtn: document.getElementById('sendChatBtn'),
+                closeChatBtn: document.getElementById('closeChatBtn')
+            };
+        }
+
+        /**
+         * Initialize chatbot event listeners
+         */
+        function initChatbot() {
+            const el = getDOMElements();
+            
+            console.log('🤖 Initializing chatbot...');
+            console.log('chatbotBubble:', el.chatbotBubble ? '✓ Found' : '✗ Not found');
+            console.log('chatPanel:', el.chatPanel ? '✓ Found' : '✗ Not found');
+            
+            if (!el.chatbotBubble || !el.chatPanel) {
+                console.error('❌ Chatbot elements not found in DOM');
+                return;
+            }
+            
+            el.chatbotBubble.addEventListener('click', openChat);
+            el.closeChatBtn?.addEventListener('click', closeChat);
+            el.sendChatBtn?.addEventListener('click', sendMessage);
+            el.chatInput?.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            console.log('✅ Chatbot initialized - Click the bubble!');
+        }
+
+        /**
+         * Open the chat panel with smooth animation
+         */
+        function openChat() {
+            const el = getDOMElements();
+            console.log('🔓 Opening chat panel...');
+            console.log('Before classes:', el.chatPanel?.className.substring(0, 50) + '...');
+            el.chatPanel?.classList.add('open');
+            console.log('After classes:', el.chatPanel?.className.substring(0, 50) + '...');
+            el.chatbotBubble?.style.scale = '0.8';
+            setTimeout(() => {
+                el.chatInput?.focus();
+                el.chatbotBubble?.style.scale = '1';
+                console.log('✅ Chat panel opened');
+            }, 150);
+        }
+
+        /**
+         * Close the chat panel with smooth animation
+         */
+        function closeChat() {
+            const el = getDOMElements();
+            console.log('🔒 Closing chat panel...');
+            el.chatPanel?.classList.remove('open');
+        }
+
+        /**
+         * Send a message
+         */
+        async function sendMessage() {
+            const el = getDOMElements();
+            const userMessage = el.chatInput?.value.trim();
+            
+            if (!userMessage) return;
+            
+            console.log('📤 Sending message:', userMessage);
+            el.chatInput.value = '';
+            
+            // Add user message
+            addMessageToChat(userMessage, 'user');
+        }
+
+        /**
+         * Add a message to the chat display
+         */
+        function addMessageToChat(text, sender = 'bot') {
+            const el = getDOMElements();
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'message-bubble';
+            bubbleDiv.textContent = text;
+
+            messageDiv.appendChild(bubbleDiv);
+            el.chatMessages?.appendChild(messageDiv);
+
+            // Auto-scroll to bottom
+            setTimeout(() => {
+                el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+            }, 100);
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            console.log('⏳ Waiting for DOMContentLoaded...');
+            document.addEventListener('DOMContentLoaded', initChatbot);
+        } else {
+            console.log('✓ DOM already loaded, initializing...');
+            initChatbot();
+        }
+    </script>
+</body>
+</html>
