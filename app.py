@@ -71,4 +71,4 @@ def seed_playlists():
 if __name__ == "__main__":
     app = create_app()
     # IMPORTANT: allow external network access for Cloudflare Tunnel
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=True)
