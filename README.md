@@ -1,2 +1,1 @@
-# EMOTIFYS
-Emotify is a Flask-based mood-aware music app that detects facial expressions in your browser and recommends Spotify playlists to match. Connect Spotify to play music, explore lyrics, and chat with Mood Buddy.
+Emotify connects facial-expression detection with music discovery. Using face-api.js in the browser, it can detect a user’s mood from a webcam or image and recommend a matching playlist. Sign in with Spotify to browse playlists and control playback; the app also includes a lyrics panel and Mood Buddy, a friendly chat assistant that responds to mood and music-related messages. Built with Flask, Spotify’s APIs and Web Playback SDK, and a browser-based frontend.
